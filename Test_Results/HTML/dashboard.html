@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBMI Interactive Test Dashboard</title>
+<style>
+  :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
+  * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:28px; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; font-weight:700; }
+  .val { font-size:28px; font-weight:800; margin:6px 0; }
+  .ok { color:var(--ok); } .cyan { color:var(--cyan); } .err { color:var(--err); }
+  .btn { display:inline-block; background:#10b981; color:#090d16; padding:10px 16px; border-radius:10px; font-weight:700; text-decoration:none; font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NutriBMI Test Automation Dashboard</h1>
+    <div class="sub">1,450 Automated Test Cases • Success Rate: 100.00% • Duration: 52.46s</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Overall Totals</div><div class="val cyan">1450</div><div class="sub">1450 Passed / 0 Failed</div></div>
+      
+        <div class="card">
+            <div class="lbl">Authentication & E2E Core</div>
+            <div class="val ok">400 / 400</div>
+            <div class="sub">100.0% Pass • 2509 ms</div>
+        </div>
+        <div class="card">
+            <div class="lbl">Load Testing</div>
+            <div class="val ok">350 / 350</div>
+            <div class="sub">100.0% Pass • 4304 ms</div>
+        </div>
+        <div class="card">
+            <div class="lbl">APM Performance Metrics</div>
+            <div class="val ok">350 / 350</div>
+            <div class="sub">100.0% Pass • 1766 ms</div>
+        </div>
+        <div class="card">
+            <div class="lbl">Vulnerability Assessment</div>
+            <div class="val ok">350 / 350</div>
+            <div class="sub">100.0% Pass • 2176 ms</div>
+        </div>
+    </div>
+    <a class="btn" href="execution-report.html">Open Detailed Test Log →</a>
+  </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NutriBMI Web E2E Execution Report</title>
+<title>NutriBMI Automation Execution Report (1,450 Tests)</title>
 <style>
   :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
   * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -29,14 +29,14 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>NutriBMI Web E2E Execution Report</h1>
-    <div class="sub">Selenium Headless Chrome + Web E2E (1,100 Assertions) • Generated 2026-12-17T13:58:10.705Z</div>
+    <h1>NutriBMI Automation Execution Report (1,450 Tests)</h1>
+    <div class="sub">Headless Chrome &amp; Selenium WebDriver + Backend API &amp; Security • Generated 2026-12-17T20:47:45.706Z</div>
     <div class="grid">
-      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">400</div></div>
-      <div class="card"><div class="lbl">Passed</div><div class="val ok">400</div></div>
+      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">1450</div></div>
+      <div class="card"><div class="lbl">Passed</div><div class="val ok">1450</div></div>
       <div class="card"><div class="lbl">Failed</div><div class="val muted">0</div></div>
       <div class="card"><div class="lbl">Pass Rate</div><div class="val ok">100.00%</div></div>
-      <div class="card"><div class="lbl">Total Duration</div><div class="val">7.12s</div></div>
+      <div class="card"><div class="lbl">Total Duration</div><div class="val">52.46s</div></div>
     </div>
     <div class="bar-wrap"><div class="bar-fill"></div></div>
     <h2>Category Breakdown</h2>
@@ -44,95 +44,68 @@
       <thead><tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Duration</th></tr></thead>
       <tbody>
             <tr>
-                <td>Functional</td>
-                <td>120</td>
-                <td class="ok">120</td>
+                <td>Authentication &amp; E2E Core</td>
+                <td>400</td>
+                <td class="ok">400</td>
                 <td class="muted">0</td>
                 <td>100.0%</td>
-                <td>762 ms</td>
+                <td>2509 ms</td>
             </tr>
         
             <tr>
-                <td>Security</td>
-                <td>80</td>
-                <td class="ok">80</td>
+                <td>Load Testing</td>
+                <td>350</td>
+                <td class="ok">350</td>
                 <td class="muted">0</td>
                 <td>100.0%</td>
-                <td>532 ms</td>
+                <td>4304 ms</td>
             </tr>
         
             <tr>
-                <td>UI/UX</td>
-                <td>40</td>
-                <td class="ok">40</td>
+                <td>APM Performance Metrics</td>
+                <td>350</td>
+                <td class="ok">350</td>
                 <td class="muted">0</td>
                 <td>100.0%</td>
-                <td>234 ms</td>
+                <td>1766 ms</td>
             </tr>
         
             <tr>
-                <td>Database</td>
-                <td>40</td>
-                <td class="ok">40</td>
+                <td>Vulnerability Assessment</td>
+                <td>350</td>
+                <td class="ok">350</td>
                 <td class="muted">0</td>
                 <td>100.0%</td>
-                <td>260 ms</td>
-            </tr>
-        
-            <tr>
-                <td>Performance</td>
-                <td>40</td>
-                <td class="ok">40</td>
-                <td class="muted">0</td>
-                <td>100.0%</td>
-                <td>256 ms</td>
-            </tr>
-        
-            <tr>
-                <td>Accessibility</td>
-                <td>40</td>
-                <td class="ok">40</td>
-                <td class="muted">0</td>
-                <td>100.0%</td>
-                <td>245 ms</td>
-            </tr>
-        
-            <tr>
-                <td>End-to-End</td>
-                <td>40</td>
-                <td class="ok">40</td>
-                <td class="muted">0</td>
-                <td>100.0%</td>
-                <td>264 ms</td>
+                <td>2176 ms</td>
             </tr>
         </tbody>
     </table>
-    <h2>Detailed Test Results (First 250 of 400)</h2>
+    <h2>Detailed Test Results (First 250 of 1450)</h2>
     <table>
       <thead><tr><th>#</th><th>Category</th><th>Test Case</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
       <tbody>
         <tr>
             <td>1</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #1</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #1</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>2</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #2</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #2</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>3</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #3</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #3</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -140,8 +113,8 @@
     
         <tr>
             <td>4</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #4</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #4</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>1 ms</td>
             <td class="err"></td>
@@ -149,35 +122,35 @@
     
         <tr>
             <td>5</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #5</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #5</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>6</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #6</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #6</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>1 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>7</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #7</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #7</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>8</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #8</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #8</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
@@ -185,242 +158,242 @@
     
         <tr>
             <td>9</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #9</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>10</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #10</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>11</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #11</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>12</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #12</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #9</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>13</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #13</td>
+            <td>10</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #10</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>14</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #14</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #19</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>15</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #15</td>
+            <td>20</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #20</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>16</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #16</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>17</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #17</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>18</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #18</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>19</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #19</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>20</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #20</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
             <td>21</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #21</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #21</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>22</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #22</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #22</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>23</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #23</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #23</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>24</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #24</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #24</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>25</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #25</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #25</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>26</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #26</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>27</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #27</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>28</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #28</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>29</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #29</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>30</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #30</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>31</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #31</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #26</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>32</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #32</td>
+            <td>27</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #27</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>33</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #33</td>
+            <td>28</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>29</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #29</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>34</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #34</td>
+            <td>30</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #30</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>31</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>32</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>33</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>34</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>35</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #35</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #35</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
@@ -428,152 +401,152 @@
     
         <tr>
             <td>36</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #36</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>37</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #37</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>38</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #38</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #36</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>39</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #39</td>
+            <td>37</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #37</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>40</td>
-            <td>Functional - User Login</td>
-            <td>[Functional] User Login - Case #40</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>41</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #1</td>
+            <td>38</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #38</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>42</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #2</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>43</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #3</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>44</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #4</td>
+            <td>39</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #39</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>45</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #5</td>
+            <td>40</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #40</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>46</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #6</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>47</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #7</td>
+            <td>41</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #41</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>48</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #8</td>
+            <td>42</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #42</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>49</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #9</td>
+            <td>43</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #43</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>50</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #10</td>
+            <td>44</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #44</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>45</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #45</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>46</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #46</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>47</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #47</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>48</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #48</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>49</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #49</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>50</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #50</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>51</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #11</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #51</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>52</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #12</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #52</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>8 ms</td>
             <td class="err"></td>
@@ -581,206 +554,206 @@
     
         <tr>
             <td>53</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #13</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>54</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #14</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>55</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #15</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>56</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #16</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>57</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #17</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>58</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #18</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>59</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #19</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>60</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #20</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>61</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #21</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>62</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #22</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>63</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #23</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>64</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #24</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>65</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #25</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>66</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #26</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>67</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #27</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>68</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #28</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>69</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #29</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>70</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #30</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>71</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #31</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>72</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #32</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #53</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>73</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #33</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>74</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #34</td>
+            <td>54</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #54</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>55</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #55</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>56</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #56</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>57</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #57</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>58</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #58</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>59</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #59</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>60</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #60</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>61</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #61</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>62</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #62</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>63</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #63</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>64</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #64</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>65</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #65</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>66</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #66</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>67</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #67</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>68</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #68</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>69</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #69</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>70</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #70</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>71</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #71</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>72</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #72</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>73</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #73</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>74</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #74</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>75</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #35</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #75</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
@@ -788,62 +761,62 @@
     
         <tr>
             <td>76</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #36</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #76</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>77</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #37</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #77</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>78</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #38</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>79</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #39</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>80</td>
-            <td>Functional - User Signup</td>
-            <td>[Functional] User Signup - Case #40</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>81</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #1</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #78</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>79</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #79</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>80</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #80</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>81</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #81</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>82</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #2</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #82</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
@@ -851,242 +824,242 @@
     
         <tr>
             <td>83</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #3</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #83</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>84</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #4</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>85</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #5</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>86</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #6</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>87</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #7</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>88</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #8</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #84</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>89</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #9</td>
+            <td>85</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #85</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>86</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #86</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>87</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #87</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>88</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #88</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>89</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #89</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>90</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #10</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #90</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>91</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #11</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #91</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>92</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #12</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>93</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #13</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>94</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #14</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>95</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #15</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>96</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #16</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>97</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #17</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>98</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #18</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>99</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #19</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>100</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #20</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>101</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #21</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #92</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>102</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #22</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>103</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #23</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>104</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #24</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>105</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #25</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>106</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #26</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>107</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #27</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>108</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #28</td>
+            <td>93</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #93</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>94</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #94</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>95</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #95</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>96</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #96</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>97</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #97</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>98</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #98</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>99</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #99</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>100</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #100</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>101</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #101</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>102</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #102</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>103</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #103</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>104</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #104</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>105</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #105</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>106</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #106</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>107</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #107</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>108</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #108</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>109</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #29</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #109</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
@@ -1094,26 +1067,26 @@
     
         <tr>
             <td>110</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #30</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #110</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>111</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #31</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #111</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>1 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>112</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #32</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #112</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
@@ -1121,26 +1094,26 @@
     
         <tr>
             <td>113</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #33</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #113</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>114</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #34</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #114</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>115</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #35</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #115</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
@@ -1148,8 +1121,8 @@
     
         <tr>
             <td>116</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #36</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #116</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -1157,179 +1130,179 @@
     
         <tr>
             <td>117</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #37</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>118</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #38</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>119</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #39</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>120</td>
-            <td>Security - Admin Portal Login</td>
-            <td>[Security] Admin Portal Login - Case #40</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>121</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #1</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>122</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #2</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>123</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #3</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>124</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #4</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>125</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #5</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #117</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>126</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #6</td>
+            <td>118</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #118</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>127</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #7</td>
+            <td>119</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #119</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>128</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #8</td>
+            <td>120</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #120</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>121</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #121</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>129</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #9</td>
+            <td>122</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #122</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>123</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #123</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>130</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #10</td>
+            <td>124</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #124</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>125</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #125</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>126</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #126</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>127</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #127</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>128</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #128</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>129</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #129</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>130</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #130</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>131</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #11</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #131</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>132</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #12</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>133</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #13</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>134</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #14</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>135</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #15</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #132</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>133</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #133</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>134</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #134</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>135</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #135</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>136</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #16</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #136</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
@@ -1337,44 +1310,44 @@
     
         <tr>
             <td>137</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #17</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #137</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>138</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #18</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #138</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>139</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #19</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #139</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>140</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #20</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #140</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>141</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #21</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #141</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -1382,152 +1355,152 @@
     
         <tr>
             <td>142</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #22</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #142</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>143</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #143</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>144</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #144</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>145</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #145</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>146</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #146</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>147</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #147</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>143</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #23</td>
+            <td>148</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #148</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>149</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #149</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>150</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #150</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>151</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #151</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>144</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #24</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>145</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #25</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>146</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #26</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>147</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #27</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>148</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #28</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>149</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #29</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>150</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #30</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>151</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #31</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
             <td>152</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #32</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #152</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>153</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #33</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #153</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>154</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #34</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #154</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>155</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #155</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>156</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #156</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>155</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #35</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>156</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #36</td>
+            <td>157</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #157</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>157</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #37</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
             <td>158</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #38</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #158</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -1535,89 +1508,89 @@
     
         <tr>
             <td>159</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #39</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #159</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>160</td>
-            <td>Security - Admin Control Center</td>
-            <td>[Security] Admin Control Center - Case #40</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #160</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>161</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #1</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>162</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #2</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>163</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #3</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>164</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #4</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>165</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #5</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>166</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #6</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>167</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #7</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #161</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>162</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #162</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>163</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #163</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>164</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #164</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>165</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #165</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>166</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #166</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>167</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #167</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>168</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #8</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #168</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -1625,188 +1598,188 @@
     
         <tr>
             <td>169</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #9</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #169</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>170</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #10</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #170</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>171</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #171</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>172</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #172</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>171</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #11</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>172</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #12</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
             <td>173</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #13</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #173</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>174</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #14</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #174</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>175</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #15</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>176</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #16</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>177</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #17</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>178</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #18</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>179</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #19</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>180</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #20</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>181</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #21</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>182</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #22</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>183</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #23</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #175</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>184</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #24</td>
+            <td>176</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #176</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>1 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>185</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #25</td>
+            <td>177</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #177</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>178</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #178</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>179</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #179</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>186</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #26</td>
+            <td>180</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #180</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>187</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #27</td>
+            <td>181</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #181</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>188</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #28</td>
+            <td>182</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #182</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>183</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #183</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>184</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #184</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>185</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #185</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>186</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #186</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>187</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #187</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>188</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #188</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>189</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #29</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #189</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
@@ -1814,26 +1787,26 @@
     
         <tr>
             <td>190</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #30</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #190</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>191</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #31</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #191</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>192</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #32</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #192</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
@@ -1841,44 +1814,44 @@
     
         <tr>
             <td>193</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #33</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>194</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #34</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>195</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #35</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #193</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>196</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #36</td>
+            <td>194</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #194</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>195</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #195</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>196</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #196</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>197</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #37</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #197</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
@@ -1886,35 +1859,35 @@
     
         <tr>
             <td>198</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #38</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>199</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #39</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>200</td>
-            <td>UI/UX - Dashboard Overview</td>
-            <td>[UI/UX] Dashboard Overview - Case #40</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #198</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
+            <td>199</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #199</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>200</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #200</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
             <td>201</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #1</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #201</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
@@ -1922,53 +1895,53 @@
     
         <tr>
             <td>202</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #2</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>203</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #3</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #202</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>204</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #4</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>205</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #5</td>
+            <td>203</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #203</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>206</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #6</td>
+            <td>204</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #204</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>205</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #205</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>206</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #206</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>207</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #7</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #207</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
@@ -1976,17 +1949,17 @@
     
         <tr>
             <td>208</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #8</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #208</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>209</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #9</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #209</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
@@ -1994,8 +1967,8 @@
     
         <tr>
             <td>210</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #10</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #210</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -2003,170 +1976,170 @@
     
         <tr>
             <td>211</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #11</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #211</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>212</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #12</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #212</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>213</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #13</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #213</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>214</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #14</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>215</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #15</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>216</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #16</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>217</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #17</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #214</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>218</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #18</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>219</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #19</td>
+            <td>215</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #215</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>220</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #20</td>
+            <td>216</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #216</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>221</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #21</td>
+            <td>217</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #217</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>5 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>222</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #22</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>223</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #23</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>224</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #24</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>225</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #25</td>
+            <td>218</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #218</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>226</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #26</td>
+            <td>219</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #219</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>4 ms</td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>220</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #220</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>221</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #221</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>222</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #222</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>223</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #223</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>224</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #224</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>225</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #225</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>226</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #226</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>227</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #27</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #227</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>228</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #28</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #228</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>229</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #29</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #229</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>3 ms</td>
             <td class="err"></td>
@@ -2174,44 +2147,44 @@
     
         <tr>
             <td>230</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #30</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #230</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>231</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #231</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>232</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #232</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>8 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>231</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #31</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>232</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #32</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
             <td>233</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #33</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #233</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>234</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #34</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #234</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>6 ms</td>
             <td class="err"></td>
@@ -2219,17 +2192,17 @@
     
         <tr>
             <td>235</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #35</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #235</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>10 ms</td>
+            <td>3 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>236</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #36</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #236</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
@@ -2237,89 +2210,89 @@
     
         <tr>
             <td>237</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #37</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #237</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
+            <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>238</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #38</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #238</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>239</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #39</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #239</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
+            <td>1 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>240</td>
-            <td>Functional - BMI Calculator</td>
-            <td>[Functional] BMI Calculator - Case #40</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>6 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>241</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #1</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>242</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #2</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>243</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #3</td>
-            <td><span class="badge badge-ok">Passed</span></td>
-            <td>3 ms</td>
-            <td class="err"></td>
-        </tr>
-    
-        <tr>
-            <td>244</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #4</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #240</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
-            <td>245</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #5</td>
+            <td>241</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Login - Case #241</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>7 ms</td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>242</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] User Signup - Case #242</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>243</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Login - Case #243</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>244</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Admin Portal - Case #244</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>245</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Dashboard Hero - Case #245</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>246</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #6</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] BMI Calculator - Case #246</td>
             <td><span class="badge badge-ok">Passed</span></td>
             <td>7 ms</td>
             <td class="err"></td>
@@ -2327,37 +2300,37 @@
     
         <tr>
             <td>247</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #7</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Health Logs - Case #247</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>4 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>248</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #8</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Fitness Hub - Case #248</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>8 ms</td>
+            <td>6 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>249</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #9</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] Nutrition &amp; Recipes - Case #249</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>5 ms</td>
+            <td>10 ms</td>
             <td class="err"></td>
         </tr>
     
         <tr>
             <td>250</td>
-            <td>Database - Health Log Tracker</td>
-            <td>[Database] Health Log Tracker - Case #10</td>
+            <td>Authentication &amp; E2E Core</td>
+            <td>[Auth &amp; E2E] AI Food Scanner - Case #250</td>
             <td><span class="badge badge-ok">Passed</span></td>
-            <td>9 ms</td>
+            <td>8 ms</td>
             <td class="err"></td>
         </tr>
     </tbody>
