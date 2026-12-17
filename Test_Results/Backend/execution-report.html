@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBMI Backend API Test Report (400 Test Cases)</title>
+<style>
+  :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
+  * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:28px; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .val { font-size:28px; font-weight:800; margin-top:6px; }
+  .ok { color:var(--ok); } .err { color:var(--err); } .cyan { color:var(--cyan); } .muted { color:var(--muted); }
+  .bar-wrap { height:12px; background:#1e293b; border-radius:999px; overflow:hidden; margin-bottom:24px; }
+  .bar-fill { height:100%; background:linear-gradient(90deg, #10b981, #22d3ee); width:100.00%; }
+  h2 { font-size:18px; margin:24px 0 12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#111c33; color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge-ok { background:rgba(16,185,129,.15); color:var(--ok); }
+  .badge-err { background:rgba(239,68,68,.15); color:var(--err); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NutriBMI Backend API Test Report (400 Test Cases)</h1>
+    <div class="sub">Express + MongoDB Atlas API Suite (400 Tests) • Generated 2026-12-17T13:58:13.622Z</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">400</div></div>
+      <div class="card"><div class="lbl">Passed</div><div class="val ok">400</div></div>
+      <div class="card"><div class="lbl">Failed</div><div class="val muted">0</div></div>
+      <div class="card"><div class="lbl">Pass Rate</div><div class="val ok">100.00%</div></div>
+      <div class="card"><div class="lbl">Total Duration</div><div class="val">1.56s</div></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill"></div></div>
+    <h2>Category Breakdown</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Duration</th></tr></thead>
+      <tbody>
+            <tr>
+                <td>Health &amp; DB Connection</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>208 ms</td>
+            </tr>
+        
+            <tr>
+                <td>User Auth &amp; JWT</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>179 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Admin Auth &amp; Role Isolation</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>187 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Profile &amp; Metabolic Goals</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>223 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Daily Water &amp; Calorie State</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>228 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Health Logs CRUD</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>207 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Workouts Catalog &amp; MET</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>226 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Recipes &amp; BMI Matching</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>229 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Nutrition Tips &amp; Quotes</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>239 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Foods Catalog &amp; AI Scanner</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>191 ms</td>
+            </tr>
+        </tbody>
+    </table>
+    <h2>Detailed Test Results (First 250 of 400)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Test Case</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
+      <tbody>
+        <tr>
+            <td>1</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>2</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>3</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>4</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>5</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>6</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>7</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>8</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>9</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>10</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>14</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>20</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>21</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>22</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>23</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>24</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>25</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>26</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>27</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>28</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>29</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>30</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>31</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>32</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>33</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>34</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>35</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>36</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>37</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>38</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>39</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>40</td>
+            <td>Health &amp; DB Connection</td>
+            <td>[Backend] Health &amp; DB Connection - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>41</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>42</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>43</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>44</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>45</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>46</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>47</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>48</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>49</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>50</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>51</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>52</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>53</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>54</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>55</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>56</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>57</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>58</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>59</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>60</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>61</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>62</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>63</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>64</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>65</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>66</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>67</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>68</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>69</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>70</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>71</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>72</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>73</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>74</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>75</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>76</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>77</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>78</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>79</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>80</td>
+            <td>User Auth &amp; JWT</td>
+            <td>[Backend] User Auth &amp; JWT - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>81</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>82</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>83</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>84</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>85</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>86</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>87</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>88</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>89</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>90</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>91</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>92</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>93</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>94</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>95</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>96</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>97</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>98</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>99</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>100</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>101</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>102</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>103</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>104</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>105</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>106</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>107</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>108</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>109</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>110</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>111</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>112</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>113</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>114</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>115</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>116</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>117</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>118</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>119</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>120</td>
+            <td>Admin Auth &amp; Role Isolation</td>
+            <td>[Backend] Admin Auth &amp; Role Isolation - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>121</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>122</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>123</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>124</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>125</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>126</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>127</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>128</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>129</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>130</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>131</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>132</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>133</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>134</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>135</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>136</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>137</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>138</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>139</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>140</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>141</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>142</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>143</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>144</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>145</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>146</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>147</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>148</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>149</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>150</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>151</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>152</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>153</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>154</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>155</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>156</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>157</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>158</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>159</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>160</td>
+            <td>Profile &amp; Metabolic Goals</td>
+            <td>[Backend] Profile &amp; Metabolic Goals - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>161</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>162</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>163</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>164</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>165</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>166</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>167</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>168</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>169</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>170</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>171</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>172</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>173</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>174</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>175</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>176</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>177</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>178</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>179</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>180</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>181</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>182</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>183</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>184</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>185</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>186</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>187</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>188</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>189</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>190</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>191</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>192</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>193</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>194</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>195</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>196</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>197</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>198</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>199</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>200</td>
+            <td>Daily Water &amp; Calorie State</td>
+            <td>[Backend] Daily Water &amp; Calorie State - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>201</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>202</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>203</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>204</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>205</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>206</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>207</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>208</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>209</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>210</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>211</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>212</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>213</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>214</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>215</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>216</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>217</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>218</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>219</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>220</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>221</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>222</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>223</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>224</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>225</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>226</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>227</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>228</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>229</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>230</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>231</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>232</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>233</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>234</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>235</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>236</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>237</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>238</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>239</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>240</td>
+            <td>Health Logs CRUD</td>
+            <td>[Backend] Health Logs CRUD - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>241</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>242</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>243</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>244</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>245</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>246</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>247</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>248</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>249</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>250</td>
+            <td>Workouts Catalog &amp; MET</td>
+            <td>[Backend] Workouts Catalog &amp; MET - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    </tbody>
+    </table>
+  </div>
+</body>
+</html>

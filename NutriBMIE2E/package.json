@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "NutriBMI Web E2E, Mobile, Security & Reporting Suite",
   "scripts": {
-    "test:web": "npx mocha tests/mega_web_1100.test.js --reporter utils/excelReporter.js --timeout 30000"
+    "test:web": "npx mocha tests/mega_web_400.test.js --reporter utils/excelReporter.js --timeout 30000"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

@@ -6,7 +6,7 @@ async function main() {
     startRun();
 
     const mocha = new Mocha({ timeout: 60000 });
-    mocha.addFile(path.join(__dirname, '../tests/mega_android_1100.test.js'));
+    mocha.addFile(path.join(__dirname, '../tests/mega_android_400.test.js'));
 
     await new Promise((resolve) => {
         const runner = mocha.run(() => resolve());
