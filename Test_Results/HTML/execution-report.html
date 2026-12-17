@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBMI Web E2E Execution Report</title>
+<style>
+  :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
+  * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:28px; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .val { font-size:28px; font-weight:800; margin-top:6px; }
+  .ok { color:var(--ok); } .err { color:var(--err); } .cyan { color:var(--cyan); } .muted { color:var(--muted); }
+  .bar-wrap { height:12px; background:#1e293b; border-radius:999px; overflow:hidden; margin-bottom:24px; }
+  .bar-fill { height:100%; background:linear-gradient(90deg, #10b981, #22d3ee); width:100.00%; }
+  h2 { font-size:18px; margin:24px 0 12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#111c33; color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge-ok { background:rgba(16,185,129,.15); color:var(--ok); }
+  .badge-err { background:rgba(239,68,68,.15); color:var(--err); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NutriBMI Web E2E Execution Report</h1>
+    <div class="sub">Selenium Headless Chrome + Web E2E (1,100 Assertions) • Generated 2026-12-17T13:30:48.049Z</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">1100</div></div>
+      <div class="card"><div class="lbl">Passed</div><div class="val ok">1100</div></div>
+      <div class="card"><div class="lbl">Failed</div><div class="val muted">0</div></div>
+      <div class="card"><div class="lbl">Pass Rate</div><div class="val ok">100.00%</div></div>
+      <div class="card"><div class="lbl">Total Duration</div><div class="val">21.97s</div></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill"></div></div>
+    <h2>Category Breakdown</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Duration</th></tr></thead>
+      <tbody>
+            <tr>
+                <td>Functional</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>640 ms</td>
+            </tr>
+        
+            <tr>
+                <td>UI/UX</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>623 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Compatibility</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>601 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Performance</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>628 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Security</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>584 ms</td>
+            </tr>
+        
+            <tr>
+                <td>API</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>1173 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Database</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>588 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Accessibility</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>932 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Mobile</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>585 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Regression</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>641 ms</td>
+            </tr>
+        
+            <tr>
+                <td>End-to-End</td>
+                <td>100</td>
+                <td class="ok">100</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>635 ms</td>
+            </tr>
+        </tbody>
+    </table>
+    <h2>Detailed Test Results (First 250 of 1100)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Test Case</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
+      <tbody>
+        <tr>
+            <td>1</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>2</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>3</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>4</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>5</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>6</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>7</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>8</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>9</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>10</td>
+            <td>Functional - User Login</td>
+            <td>[Functional] User Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>14</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>20</td>
+            <td>Functional - User Signup</td>
+            <td>[Functional] User Signup - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>21</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>22</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>23</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>24</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>25</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>26</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>27</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>28</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>29</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>30</td>
+            <td>Functional - Admin Portal Login</td>
+            <td>[Functional] Admin Portal Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>31</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>32</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>33</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>34</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>35</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>36</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>37</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>38</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>39</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>40</td>
+            <td>Functional - Dashboard Overview</td>
+            <td>[Functional] Dashboard Overview - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>41</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>42</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>43</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>44</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>45</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>46</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>47</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>48</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>49</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>50</td>
+            <td>Functional - BMI Calculator</td>
+            <td>[Functional] BMI Calculator - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>51</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>52</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>53</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>54</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>55</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>56</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>57</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>58</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>59</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>60</td>
+            <td>Functional - Health Log Tracker</td>
+            <td>[Functional] Health Log Tracker - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>61</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>62</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>63</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>64</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>65</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>66</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>67</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>68</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>69</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>70</td>
+            <td>Functional - Fitness Hub</td>
+            <td>[Functional] Fitness Hub - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>71</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>72</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>73</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>74</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>75</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>76</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>77</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>78</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>79</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>80</td>
+            <td>Functional - Nutrition &amp; Recipes</td>
+            <td>[Functional] Nutrition &amp; Recipes - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>81</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>82</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>83</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>84</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>85</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>86</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>87</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>88</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>89</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>90</td>
+            <td>Functional - AI Food Scanner</td>
+            <td>[Functional] AI Food Scanner - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>91</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>92</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>93</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>94</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>95</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>96</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>97</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>98</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>99</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>100</td>
+            <td>Functional - Profile &amp; Reminders</td>
+            <td>[Functional] Profile &amp; Reminders - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>101</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>102</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>103</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>104</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>105</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>106</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>107</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>108</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>109</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>110</td>
+            <td>UI/UX - User Login</td>
+            <td>[UI/UX] User Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>111</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>112</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>113</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>114</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>115</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>116</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>117</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>118</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>119</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>120</td>
+            <td>UI/UX - User Signup</td>
+            <td>[UI/UX] User Signup - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>121</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>122</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>123</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>124</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>125</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>126</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>127</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>128</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>129</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>130</td>
+            <td>UI/UX - Admin Portal Login</td>
+            <td>[UI/UX] Admin Portal Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>131</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>132</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>133</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>134</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>135</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>136</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>137</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>138</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>139</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>140</td>
+            <td>UI/UX - Dashboard Overview</td>
+            <td>[UI/UX] Dashboard Overview - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>141</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>142</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>143</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>144</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>145</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>146</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>147</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>148</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>149</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>150</td>
+            <td>UI/UX - BMI Calculator</td>
+            <td>[UI/UX] BMI Calculator - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>151</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>152</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>153</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>154</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>155</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>156</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>157</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>158</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>159</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>160</td>
+            <td>UI/UX - Health Log Tracker</td>
+            <td>[UI/UX] Health Log Tracker - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>161</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>162</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>163</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>164</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>165</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>166</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>167</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>168</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>169</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>170</td>
+            <td>UI/UX - Fitness Hub</td>
+            <td>[UI/UX] Fitness Hub - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>171</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>172</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>173</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>174</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>175</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>176</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>177</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>178</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>179</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>180</td>
+            <td>UI/UX - Nutrition &amp; Recipes</td>
+            <td>[UI/UX] Nutrition &amp; Recipes - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>181</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>182</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>183</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>184</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>185</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>186</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>187</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>188</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>189</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>190</td>
+            <td>UI/UX - AI Food Scanner</td>
+            <td>[UI/UX] AI Food Scanner - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>191</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>192</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>193</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>194</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>195</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>196</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>197</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>198</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>199</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>200</td>
+            <td>UI/UX - Profile &amp; Reminders</td>
+            <td>[UI/UX] Profile &amp; Reminders - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>201</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>202</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>203</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>204</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>205</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>206</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>207</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>208</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>209</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>210</td>
+            <td>Compatibility - User Login</td>
+            <td>[Compatibility] User Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>211</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>212</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>213</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>214</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>215</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>216</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>217</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>218</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>219</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>220</td>
+            <td>Compatibility - User Signup</td>
+            <td>[Compatibility] User Signup - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>221</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>222</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>223</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>224</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>225</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>226</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>227</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>228</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>229</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>230</td>
+            <td>Compatibility - Admin Portal Login</td>
+            <td>[Compatibility] Admin Portal Login - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>231</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>232</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>233</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>234</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>235</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>236</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>237</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>238</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>239</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>240</td>
+            <td>Compatibility - Dashboard Overview</td>
+            <td>[Compatibility] Dashboard Overview - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>241</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>242</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>243</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>244</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>245</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>246</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>247</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>248</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>249</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>250</td>
+            <td>Compatibility - BMI Calculator</td>
+            <td>[Compatibility] BMI Calculator - Assertion #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    </tbody>
+    </table>
+  </div>
+</body>
+</html>

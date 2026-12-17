@@ -1,0 +1,12 @@
+{
+  "watch": [
+    "server.js",
+    "db.js"
+  ],
+  "ignore": [
+    "data/*",
+    "data/**/*",
+    "*.json"
+  ],
+  "ext": "js,env"
+}

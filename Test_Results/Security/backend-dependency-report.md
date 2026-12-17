@@ -1,0 +1,11 @@
+# Backend Dependency Report
+
+| Package | Version |
+|---|---|
+| bcryptjs | `^2.4.3` |
+| dotenv | `^16.4.7` |
+| express | `^4.21.2` |
+| jsonwebtoken | `^9.0.2` |
+| mongoose | `^8.9.5` |
+| mysql2 | `^3.9.0` |
+| nodemon | `^3.1.14` |

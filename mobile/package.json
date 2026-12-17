@@ -1,0 +1,24 @@
+{
+  "name": "nutribmi-mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx expo start -c",
+    "tunnel": "node start-tunnel.js",
+    "mobile": "npx expo start -c",
+    "android": "npx expo start --android -c"
+  },
+  "dependencies": {
+    "expo": "^58.1.4",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@expo/ngrok": "^4.1.3",
+    "babel-preset-expo": "~58.0.0",
+    "cloudflared": "^0.9.0"
+  },
+  "private": true
+}

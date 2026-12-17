@@ -1,0 +1,31 @@
+name: Backend Security Review
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'backend/**' ]
+  workflow_dispatch:
+
+jobs:
+  backend-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Reporting Dependencies
+        run: cd NutriBMIE2E && npm install
+
+      - name: Run Backend Security Audit & Zero-Critical Gate
+        env:
+          NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
+        run: |
+          node backend/scripts/generateSecuritySuite.js
+          cat Test_Results/Security/backend-executive-summary.md >> $GITHUB_STEP_SUMMARY
+          CRIT=$(grep -E "Critical:" Test_Results/Security/backend-executive-summary.md | grep -oE "[0-9]+" | head -n1)
+          if [ "${CRIT:-0}" -gt 0 ]; then
+            echo "Critical security findings detected!"
+            exit 1
+          fi

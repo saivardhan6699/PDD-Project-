@@ -1,0 +1,66 @@
+name: Web E2E, Security & GitHub Pages Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'frontend/**', 'NutriBMIE2E/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  web-e2e-and-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Frontend & E2E Dependencies
+        run: |
+          cd frontend && npm ci || npm install
+          cd ../NutriBMIE2E && npm install
+
+      - name: Build Frontend
+        run: cd frontend && npm run build
+
+      - name: Start Background Vite Preview Server
+        run: |
+          cd frontend
+          npx vite preview --port 5173 --host 127.0.0.1 &
+          sleep 4
+          curl -sf http://127.0.0.1:5173/login.html > /dev/null
+          echo "TEST_BASE_URL=http://127.0.0.1:5173" >> $GITHUB_ENV
+
+      - name: Run Web E2E (1,100 Assertions)
+        run: |
+          cd NutriBMIE2E
+          npx mocha tests/mega_web_1100.test.js --reporter utils/excelReporter.js --timeout 30000
+
+      - name: Run Web Security Review & Zero-Critical Gate
+        env:
+          NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
+        run: |
+          node NutriBMIE2E/scripts/generateWebSecuritySuite.js
+          cat Test_Results/Security/web-executive-summary.md >> $GITHUB_STEP_SUMMARY
+          CRIT=$(grep -E "Critical:" Test_Results/Security/web-executive-summary.md | grep -oE "[0-9]+" | head -n1)
+          if [ "${CRIT:-0}" -gt 0 ]; then
+            echo "Critical security findings detected!"
+            exit 1
+          fi
+
+      - name: Bundle Reports into Dist for GitHub Pages
+        run: |
+          mkdir -p frontend/dist/reports/latest frontend/dist/reports/history/build-${{ github.run_number }}
+          cp Test_Results/HTML/execution-report.html frontend/dist/reports/latest/execution-report.html
+          cp Test_Results/HTML/execution-report.html frontend/dist/reports/history/build-${{ github.run_number }}/execution-report.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+      - uses: actions/deploy-pages@v4

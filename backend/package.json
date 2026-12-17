@@ -1,0 +1,28 @@
+{
+  "name": "nutribmi-backend",
+  "version": "1.0.0",
+  "description": "NutriBMI REST API Server and MongoDB Connector",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --config nodemon.json server.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "nutribmi"
+  ],
+  "author": "NutriBMI",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "mysql2": "^3.9.0",
+    "nodemon": "^3.1.14"
+  }
+}

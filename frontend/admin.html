@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center - NutriBMI</title>
+    <meta name="theme-color" content="#090d16">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon" style="background: linear-gradient(135deg, #22d3ee 0%, #6366f1 100%);">
+                    <i data-lucide="shield-check" class="neon-glow-icon"></i>
+                </div>
+                <h1>Nutri<span>Admin</span></h1>
+            </div>
+
+            <nav class="nav-links">
+                <button class="nav-btn active" data-admin-tab="admin-users">
+                    <i data-lucide="users"></i>
+                    <span>Users & Profiles</span>
+                </button>
+                <button class="nav-btn" data-admin-tab="admin-logs">
+                    <i data-lucide="activity"></i>
+                    <span>Health Logs</span>
+                </button>
+                <button class="nav-btn" data-admin-tab="admin-workouts">
+                    <i data-lucide="dumbbell"></i>
+                    <span>Workouts Catalog</span>
+                </button>
+                <button class="nav-btn" data-admin-tab="admin-nutrition">
+                    <i data-lucide="utensils"></i>
+                    <span>Recipes & Foods</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-sm btn-block" onclick="window.location.href='login.html'" style="margin-bottom: 8px;">
+                    <i data-lucide="user"></i> User Portal
+                </button>
+                <button class="btn btn-outline btn-sm btn-block" onclick="adminLogout()">
+                    <i data-lucide="log-out"></i> Admin Log Out
+                </button>
+                <p class="copyright">&copy; 2026 NutriBMI Admin</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome-text">
+                    <h2 id="admin-page-title">Admin Control Center</h2>
+                    <p id="admin-page-subtitle">Manage MongoDB records, users, workouts, recipes & scanner foods</p>
+                </div>
+                <div class="profile-widget">
+                    <span class="badge badge-normal" id="admin-db-badge">DB: Connecting...</span>
+                    <span class="badge badge-under" id="admin-email-badge">Admin</span>
+                </div>
+            </header>
+
+            <!-- Summary KPIs -->
+            <div class="dashboard-grid" style="margin-bottom: 24px;">
+                <div class="stat-card glass-card stat-card-cyan">
+                    <div class="card-header">
+                        <h3>Registered Users</h3>
+                        <i data-lucide="users" class="icon-accent-cyan"></i>
+                    </div>
+                    <div class="card-value" id="kpi-users">--</div>
+                </div>
+                <div class="stat-card glass-card stat-card-indigo">
+                    <div class="card-header">
+                        <h3>Total Health Logs</h3>
+                        <i data-lucide="clipboard-list" class="icon-accent-indigo"></i>
+                    </div>
+                    <div class="card-value" id="kpi-logs">--</div>
+                </div>
+                <div class="stat-card glass-card stat-card-teal">
+                    <div class="card-header">
+                        <h3>Workout Routines</h3>
+                        <i data-lucide="dumbbell" class="icon-accent-teal"></i>
+                    </div>
+                    <div class="card-value" id="kpi-workouts">--</div>
+                </div>
+                <div class="stat-card glass-card stat-card-pink">
+                    <div class="card-header">
+                        <h3>Recipes & Foods</h3>
+                        <i data-lucide="utensils" class="icon-accent-pink"></i>
+                    </div>
+                    <div class="card-value" id="kpi-catalog">--</div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <section id="admin-users" class="tab-view active">
+                <div class="glass-card">
+                    <div class="history-header" style="margin-bottom: 16px;">
+                        <h3>Users & Health Profiles</h3>
+                        <button class="btn btn-outline btn-xs" onclick="loadAdminData()">
+                            <i data-lucide="refresh-cw"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Weight / Height</th>
+                                    <th>Daily Goals</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Logs Tab -->
+            <section id="admin-logs" class="tab-view">
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 16px;">All User Health Logs</h3>
+                    <div class="table-container">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Date</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Water (ml)</th>
+                                    <th>Calories (kcal)</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-logs-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Tab -->
+            <section id="admin-workouts" class="tab-view">
+                <div class="tracker-flex-layout">
+                    <div class="glass-card log-form-card">
+                        <h3 style="margin-bottom: 14px;">Add Workout Routine</h3>
+                        <form id="admin-add-workout-form" onsubmit="handleAddWorkout(event)">
+                            <div class="input-group">
+                                <label>Workout Name</label>
+                                <input type="text" id="wk-name" class="premium-input" placeholder="e.g. Sprint Interval Blast" required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Category</label>
+                                    <select id="wk-category" class="premium-select">
+                                        <option value="cardio">Cardio</option>
+                                        <option value="strength">Strength</option>
+                                        <option value="core">Core</option>
+                                        <option value="flex">Flexibility</option>
+                                        <option value="mobility">Mobility</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Difficulty</label>
+                                    <select id="wk-difficulty" class="premium-select">
+                                        <option value="Easy">Easy</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="Hard">Hard</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Description</label>
+                                <textarea id="wk-desc" rows="2" class="premium-textarea" placeholder="Workout focus and benefits"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Add Workout to DB</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-card log-history-card">
+                        <h3 style="margin-bottom: 16px;">Active Workouts in MongoDB</h3>
+                        <div class="table-container">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>Workout</th>
+                                        <th>Category</th>
+                                        <th>Difficulty</th>
+                                        <th>Steps</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-workouts-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recipes & Foods Tab -->
+            <section id="admin-nutrition" class="tab-view">
+                <div class="tracker-flex-layout">
+                    <div class="glass-card log-form-card">
+                        <h3 style="margin-bottom: 14px;">Add Scanner Food Preset</h3>
+                        <form id="admin-add-food-form" onsubmit="handleAddFood(event)">
+                            <div class="input-group">
+                                <label>Food Name</label>
+                                <input type="text" id="fd-name" class="premium-input" placeholder="e.g. Boiled Eggs" required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Calories / Gram</label>
+                                    <input type="number" step="0.01" id="fd-cal" class="premium-input" placeholder="1.55" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Protein / Gram</label>
+                                    <input type="number" step="0.01" id="fd-prot" class="premium-input" placeholder="0.13">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Nutrition Grade</label>
+                                <input type="text" id="fd-grade" class="premium-input" placeholder="Grade A (High Protein)">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Add Food to DB</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-card log-history-card">
+                        <h3 style="margin-bottom: 16px;">Foods & Recipes in MongoDB</h3>
+                        <div class="table-container">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Name</th>
+                                        <th>Details</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-catalog-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriBMI - Premium Health Tracker & BMI Calculator</title>
+    
+    <!-- Meta tags for PWA and SEO -->
+    <meta name="description" content="NutriBMI is a state-of-the-art health monitoring platform. Calculate BMI, log daily calorie/water intake, track weight history, and get personalized exercise and diet plans.">
+    <meta name="theme-color" content="#090d16">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- Google Fonts (Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('nutribmi_theme') || 'dark';
+            if (theme === 'light') {
+                document.body.classList.add('light-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) / Bottom Nav (Mobile) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="activity" class="neon-glow-icon"></i>
+                </div>
+                <h1>Nutri<span>BMI</span></h1>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="bmi-calc">
+                    <i data-lucide="scale"></i>
+                    <span>BMI Calculator</span>
+                </button>
+                <button class="nav-btn" data-tab="tracker">
+                    <i data-lucide="trending-up"></i>
+                    <span>Health Log</span>
+                </button>
+                <button class="nav-btn" data-tab="fitness">
+                    <i data-lucide="dumbbell"></i>
+                    <span>Fitness Hub</span>
+                </button>
+                <button class="nav-btn" data-tab="nutrition">
+                    <i data-lucide="apple"></i>
+                    <span>Nutrition & Tips</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-sm btn-block" id="btn-logout" onclick="NutriAPI.logout()">
+                    <i data-lucide="log-out"></i> Log Out
+                </button>
+                <p class="copyright">&copy; 2026 NutriBMI</p>
+            </div>
+        </aside>
+
+        <!-- Main App Content Window -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-bar">
+                <div class="welcome-text">
+                    <h2 id="top-bar-title">Dashboard Overview</h2>
+                    <p id="top-bar-subtitle">Welcome back, track your progress today!</p>
+                </div>
+                
+                <div class="profile-widget" style="display: flex; align-items: center; gap: 10px;">
+                    <span id="quick-status-badge" class="badge badge-normal">--</span>
+                    <button class="profile-btn" id="profile-settings-btn" title="Profile Details">
+                        <i data-lucide="user"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="tab-view active">
+                <!-- Hero Wellness Overview Banner -->
+                <div class="glass-card dashboard-hero" id="dashboard-hero">
+                    <div class="hero-left">
+                        <div class="hero-greeting-row">
+                            <span class="hero-pill">Live Synced</span>
+                            <span class="hero-date" id="hero-today-date">--</span>
+                        </div>
+                        <h3 class="hero-title" id="hero-welcome-title">Welcome back!</h3>
+                        <p class="hero-subtitle" id="hero-welcome-sub">Track your hydration, calories, BMI, and daily activity in real time.</p>
+                        <div class="hero-metrics-strip">
+                            <div class="hero-mini-pill">
+                                <i data-lucide="flame"></i>
+                                <span>BMR: <strong id="hero-bmr">--</strong></span>
+                            </div>
+                            <div class="hero-mini-pill">
+                                <i data-lucide="zap"></i>
+                                <span>TDEE: <strong id="hero-tdee">--</strong></span>
+                            </div>
+                            <div class="hero-mini-pill">
+                                <i data-lucide="target"></i>
+                                <span>Ideal: <strong id="hero-ideal-weight">--</strong></span>
+                            </div>
+                        </div>
+                        <div class="hero-quick-actions">
+                            <button class="btn btn-primary btn-sm" type="button" onclick="navigateToTab('bmi-calc')">
+                                <i data-lucide="scale"></i> Calculate BMI
+                            </button>
+                            <button class="btn btn-secondary btn-sm" type="button" onclick="navigateToTab('fitness')">
+                                <i data-lucide="dumbbell"></i> Start Workout
+                            </button>
+                            <button class="btn btn-outline btn-sm" type="button" onclick="navigateToTab('tracker')">
+                                <i data-lucide="plus-circle"></i> Log Metrics
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-ring-card">
+                        <div class="hero-ring-wrapper">
+                            <svg width="116" height="116" viewBox="0 0 116 116" class="hero-ring-svg">
+                                <circle cx="58" cy="58" r="48" fill="transparent" stroke="rgba(255,255,255,0.06)" stroke-width="10"></circle>
+                                <circle cx="58" cy="58" r="48" fill="transparent" stroke="url(#hero-ring-grad)" stroke-width="10" stroke-dasharray="301.6" stroke-dashoffset="301.6" stroke-linecap="round" id="hero-wellness-ring"></circle>
+                                <defs>
+                                    <linearGradient id="hero-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981"></stop>
+                                        <stop offset="100%" stop-color="#22d3ee"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="hero-ring-center">
+                                <span class="hero-ring-pct" id="hero-wellness-pct">0%</span>
+                                <span class="hero-ring-label">Daily Goal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Quick Stats Cards -->
+                    <div class="stat-card glass-card stat-card-cyan">
+                        <div class="card-header">
+                            <h3>Current Weight</h3>
+                            <span class="stat-icon-pill cyan"><i data-lucide="anvil" class="icon-accent-cyan"></i></span>
+                        </div>
+                        <div class="card-value"><span id="dash-weight">--</span> <span id="dash-weight-unit" class="unit-label">kg</span></div>
+                        <div class="card-footer accent-cyan" id="dash-weight-diff">No logged entries yet</div>
+                    </div>
+                    
+                    <div class="stat-card glass-card stat-card-indigo">
+                        <div class="card-header">
+                            <h3>BMI Score</h3>
+                            <span class="stat-icon-pill indigo"><i data-lucide="gauge" class="icon-accent-indigo"></i></span>
+                        </div>
+                        <div class="card-value"><span id="dash-bmi">--</span></div>
+                        <div class="bmi-spectrum-wrap">
+                            <div class="bmi-spectrum-bar">
+                                <span class="seg seg-under"></span>
+                                <span class="seg seg-normal"></span>
+                                <span class="seg seg-over"></span>
+                                <span class="seg seg-obese"></span>
+                                <span class="bmi-spectrum-marker" id="dash-bmi-marker" style="left: 50%;"></span>
+                            </div>
+                        </div>
+                        <div class="card-footer accent-indigo" id="dash-bmi-status">Calculate to view rank</div>
+                    </div>
+
+                    <div class="stat-card glass-card stat-card-teal">
+                        <div class="card-header">
+                            <h3>Daily Water Goal</h3>
+                            <span class="stat-icon-pill teal"><i data-lucide="droplet" class="icon-accent-teal"></i></span>
+                        </div>
+                        <div class="card-value"><span id="dash-water">--</span> / <span id="dash-water-goal">--</span> <span class="unit-label">ml</span></div>
+                        <div class="progress-label-row">
+                            <span class="progress-pct-text" id="dash-water-pct">0% hydrated</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="water-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-xs" onclick="addWater(250)">+ 250ml</button>
+                            <button class="btn btn-outline btn-xs" onclick="addWater(500)">+ 500ml</button>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-card stat-card-pink">
+                        <div class="card-header">
+                            <h3>Daily Calories</h3>
+                            <span class="stat-icon-pill pink"><i data-lucide="flame" class="icon-accent-pink"></i></span>
+                        </div>
+                        <div class="card-value"><span id="dash-calories">--</span> / <span id="dash-calorie-goal">--</span> <span class="unit-label">kcal</span></div>
+                        <div class="progress-label-row">
+                            <span class="progress-pct-text" id="dash-cal-pct">0% of target</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar pink-progress" id="calories-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-xs" onclick="showQuickCalorieModal()">+ Add Cal</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphs & Analytics Section -->
+                <div class="dashboard-detailed-grid">
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <h3>Weight & BMI History</h3>
+                            <div class="chart-actions">
+                                <span class="legend-item"><span class="legend-color cyan"></span>Weight</span>
+                                <span class="legend-item"><span class="legend-color indigo"></span>BMI</span>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="svg-chart-container">
+                            <!-- SVG Custom Chart will be drawn here dynamically -->
+                            <svg id="weight-history-chart" width="100%" height="100%"></svg>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-side-stack">
+                        <div class="glass-card macro-snapshot-card">
+                            <div class="card-header" style="margin-bottom: 12px;">
+                                <h3>Daily Macro Targets</h3>
+                                <i data-lucide="pie-chart" class="icon-accent-cyan"></i>
+                            </div>
+                            <div class="macro-mini-grid">
+                                <div class="macro-mini-box">
+                                    <span class="macro-mini-val" id="dash-macro-protein">--</span>
+                                    <span class="macro-mini-lbl">Protein</span>
+                                </div>
+                                <div class="macro-mini-box">
+                                    <span class="macro-mini-val" id="dash-macro-carbs">--</span>
+                                    <span class="macro-mini-lbl">Carbs</span>
+                                </div>
+                                <div class="macro-mini-box">
+                                    <span class="macro-mini-val" id="dash-macro-fats">--</span>
+                                    <span class="macro-mini-lbl">Fats</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card quote-card flex-center">
+                            <div class="quote-container">
+                                <i data-lucide="quote" class="quote-icon"></i>
+                                <p class="quote-text" id="daily-quote">Loading personalized motivation...</p>
+                                <span class="quote-author" id="daily-quote-author">--</span>
+                                <div style="margin-top: 12px;">
+                                    <button class="btn btn-outline btn-xs" type="button" onclick="loadDailyQuote(true)">
+                                        <i data-lucide="refresh-cw" style="width: 12px; height: 12px;"></i> New Quote
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BMI Calculator View -->
+            <section id="bmi-calc" class="tab-view">
+                <div class="bmi-flex-layout">
+                    <!-- Left: Interactive Sliders -->
+                    <div class="glass-card bmi-form-card">
+                        <div class="view-header">
+                            <h3>Calculate Your BMI</h3>
+                            <p class="view-desc">Enter your accurate details below to measure your Body Mass Index.</p>
+                        </div>
+                        
+                        <!-- Toggle Metric/Imperial -->
+                        <div class="toggle-container">
+                            <span class="toggle-label">System:</span>
+                            <div class="unit-switcher">
+                                <button class="btn-toggle active" id="unit-metric" onclick="setUnits('metric')">Metric (kg/cm)</button>
+                                <button class="btn-toggle" id="unit-imperial" onclick="setUnits('imperial')">Imperial (lbs/in)</button>
+                            </div>
+                        </div>
+
+                        <!-- Gender selection -->
+                        <div class="input-group">
+                            <label>Gender</label>
+                            <div class="gender-selector">
+                                <label class="gender-option">
+                                    <input type="radio" name="gender" value="male" checked>
+                                    <div class="gender-box">
+                                        <i data-lucide="mars"></i>
+                                        <span>Male</span>
+                                    </div>
+                                </label>
+                                <label class="gender-option">
+                                    <input type="radio" name="gender" value="female">
+                                    <div class="gender-box">
+                                        <i data-lucide="venus"></i>
+                                        <span>Female</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Height slider -->
+                        <div class="input-group">
+                            <div class="group-header">
+                                <label for="height-range">Height</label>
+                                <span class="numeric-display" id="height-val">170 cm</span>
+                            </div>
+                            <input type="range" id="height-range" min="100" max="220" value="170" class="premium-slider" oninput="updateBmiInputs()">
+                            <div class="slider-marks">
+                                <span>100 cm</span>
+                                <span>160 cm</span>
+                                <span>220 cm</span>
+                            </div>
+                        </div>
+
+                        <!-- Weight slider -->
+                        <div class="input-group">
+                            <div class="group-header">
+                                <label for="weight-range">Weight</label>
+                                <span class="numeric-display" id="weight-val">70 kg</span>
+                            </div>
+                            <input type="range" id="weight-range" min="30" max="150" value="70" class="premium-slider" oninput="updateBmiInputs()">
+                            <div class="slider-marks">
+                                <span>30 kg</span>
+                                <span>90 kg</span>
+                                <span>150 kg</span>
+                            </div>
+                        </div>
+
+                        <!-- Age Slider -->
+                        <div class="input-group">
+                            <div class="group-header">
+                                <label for="age-range">Age</label>
+                                <span class="numeric-display" id="age-val">25 yrs</span>
+                            </div>
+                            <input type="range" id="age-range" min="10" max="100" value="25" class="premium-slider" oninput="updateBmiInputs()">
+                            <div class="slider-marks">
+                                <span>10 yrs</span>
+                                <span>55 yrs</span>
+                                <span>100 yrs</span>
+                            </div>
+                        </div>
+
+                        <!-- Activity level -->
+                        <div class="input-group">
+                            <label for="activity-level">Activity Level (for BMR Calc)</label>
+                            <select id="activity-level" class="premium-select" onchange="calculateBMI()">
+                                <option value="sedentary">Sedentary (Little/no exercise)</option>
+                                <option value="light" selected>Light (1-3 days/week exercise)</option>
+                                <option value="moderate">Moderate (3-5 days/week exercise)</option>
+                                <option value="active">Very Active (6-7 days/week exercise)</option>
+                                <option value="extra">Extra Active (Athlete/double training)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary btn-block btn-lg" onclick="saveBmiResult()">
+                            <i data-lucide="save"></i> Save Assessment to Log
+                        </button>
+                    </div>
+
+                    <!-- Right: Dynamic Gauge Visualizer -->
+                    <div class="glass-card bmi-result-card flex-column">
+                        <h3>Your BMI Result</h3>
+                        
+                        <div class="gauge-box">
+                            <svg width="220" height="220" viewBox="0 0 220 220" class="bmi-gauge">
+                                <!-- Background Track -->
+                                <circle cx="110" cy="110" r="90" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="12" stroke-linecap="round"></circle>
+                                <!-- Multi-color BMI segments mapped inside gauge (CSS overlay handled in app.js or dynamic stroke-dash) -->
+                                <circle cx="110" cy="110" r="90" fill="transparent" stroke="url(#gauge-grad)" stroke-width="14" stroke-dasharray="424" stroke-dashoffset="141" stroke-linecap="round" id="gauge-progress"></circle>
+                                
+                                <defs>
+                                    <linearGradient id="gauge-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0ea5e9"></stop>
+                                        <stop offset="50%" stop-color="#2dd4bf"></stop>
+                                        <stop offset="100%" stop-color="#f43f5e"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="gauge-center-text">
+                                <span class="gauge-number" id="gauge-bmi-text">--</span>
+                                <span class="gauge-label" id="gauge-status-text">--</span>
+                            </div>
+                        </div>
+
+                        <div class="result-details">
+                            <div class="metric-row">
+                                <span class="label">Ideal Weight:</span>
+                                <span class="value" id="ideal-weight-range">--</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="label">BMR (Metabolism):</span>
+                                <span class="value" id="bmr-text">--</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="label">TDEE (Daily Calorie Need):</span>
+                                <span class="value" id="tdee-text">--</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-box" id="bmi-analysis-msg">
+                            Calculating your live body composition insights...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Tracker (Monitoring) View -->
+            <section id="tracker" class="tab-view">
+                <div class="tracker-flex-layout">
+                    <!-- Daily Logger form -->
+                    <div class="glass-card log-form-card">
+                        <div class="view-header">
+                            <h3>Daily Metric Logging</h3>
+                            <p class="view-desc">Record metrics daily to observe trends and compile full historic analytics.</p>
+                        </div>
+                        
+                        <form id="daily-log-form" onsubmit="handleLogSubmission(event)">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="log-date">Log Date</label>
+                                    <input type="date" id="log-date" class="premium-input" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="log-weight">Weight (kg)</label>
+                                    <input type="number" id="log-weight" step="0.1" class="premium-input" placeholder="e.g. 70.5" required>
+                                </div>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="log-water">Water Drank (ml)</label>
+                                    <input type="number" id="log-water" class="premium-input" placeholder="e.g. 2000" min="0">
+                                </div>
+                                <div class="input-group">
+                                    <label for="log-calories">Calories Intake (kcal)</label>
+                                    <input type="number" id="log-calories" class="premium-input" placeholder="e.g. 1850" min="0">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="log-notes">Daily Symptoms / Notes</label>
+                                <textarea id="log-notes" rows="3" class="premium-textarea" placeholder="e.g. Felt energetic, did a morning cardio session."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i data-lucide="plus-circle"></i> Save Daily Log Entry
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- History logs lists -->
+                    <div class="glass-card log-history-card">
+                        <div class="history-header">
+                            <h3>Historical Progress Logs</h3>
+                            <button class="btn btn-outline btn-xs" onclick="clearAllLogs()">
+                                <i data-lucide="trash-2"></i> Clear History
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Weight</th>
+                                        <th>Water</th>
+                                        <th>Calories</th>
+                                        <th>BMI Calc</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-logs-tbody">
+                                    <!-- Dynamic rows from JS -->
+                                    <tr>
+                                        <td colspan="6" class="text-center">No log data logged. Submit a daily log.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fitness Hub View -->
+            <section id="fitness" class="tab-view">
+                <div class="fitness-layout">
+                    <!-- Filters and Workout suggestions -->
+                    <div class="fitness-catalog glass-card">
+                        <div class="view-header-row">
+                            <div>
+                                <h3>Personalized Fitness Hub</h3>
+                                <p class="view-desc">Workouts curated specifically for your fitness bracket and goals.</p>
+                            </div>
+                            <div class="filter-controls">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="cardio">Cardio</button>
+                                <button class="filter-btn" data-filter="strength">Strength</button>
+                                <button class="filter-btn" data-filter="core">Core</button>
+                                <button class="filter-btn" data-filter="flex">Flexibility</button>
+                                <button class="filter-btn" data-filter="mobility">Mobility</button>
+                            </div>
+                        </div>
+
+                        <!-- Grid list of exercises -->
+                        <div class="workout-grid" id="workout-list">
+                            <!-- Appended dynamically via exercises.js -->
+                        </div>
+                    </div>
+
+                    <!-- Side Active workout module / Timer -->
+                    <div class="glass-card fitness-active-card flex-column" id="workout-timer-card">
+                        <div class="empty-state" id="workout-timer-empty">
+                            <i data-lucide="play" class="timer-play-placeholder"></i>
+                            <h4>Select a Workout Program</h4>
+                            <p>Pick a workout from the catalog to activate the workout planner and start the interactive step-by-step fitness guide.</p>
+                        </div>
+                        
+                        <div class="timer-active-content" id="workout-timer-active" style="display: none;">
+                            <div class="workout-title-row">
+                                <span class="badge badge-normal" id="timer-tag">--</span>
+                                <h4 id="timer-workout-name">--</h4>
+                            </div>
+                            
+                            <div class="workout-image-placeholder" id="workout-img-container">
+                                <div class="exercise-illustration" id="exercise-icon-graphic">🏋️</div>
+                            </div>
+                            
+                            <div class="step-guide">
+                                <h5 id="timer-step-title">--</h5>
+                                <p id="timer-step-desc">--</p>
+                            </div>
+
+                            <div class="countdown-clock">
+                                <span id="countdown-time">00:00</span>
+                            </div>
+
+                            <div class="timer-progress-ring">
+                                <div class="timer-progress-bar" id="timer-indicator-bar" style="width: 100%"></div>
+                            </div>
+
+                            <div class="timer-actions">
+                                <button class="btn btn-outline" id="btn-timer-prev" onclick="prevWorkoutStep()"><i data-lucide="chevron-left"></i></button>
+                                <button class="btn btn-primary btn-round" id="btn-timer-play" onclick="toggleWorkoutTimer()"><i data-lucide="play"></i></button>
+                                <button class="btn btn-outline" id="btn-timer-next" onclick="nextWorkoutStep()"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition & Tips View -->
+            <section id="nutrition" class="tab-view">
+                <!-- Dynamic Weight & Calorie Nutrition Dashboard -->
+                <div class="glass-card weight-nutrition-summary-card" id="nutrition-summary-dashboard">
+                    <!-- Appended dynamically via tips.js -->
+                </div>
+
+                <div class="nutrition-layout">
+                    <!-- Specific Meal Guides & Visual Meal Catalog -->
+                    <div class="glass-card diet-guide-card">
+                        <div class="view-header-row" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                            <div>
+                                <h3>NutriBMI Recipe Book & Visual Meal Samples</h3>
+                                <p class="view-desc">Customized meals and real visual samples tailored to your body weight & fitness goals.</p>
+                            </div>
+                            <div class="filter-controls recipe-filter-controls">
+                                <button class="filter-btn active" onclick="filterRecipes('all', this)">All Meals</button>
+                                <button class="filter-btn" onclick="filterRecipes('Underweight', this)">Gain (Surplus)</button>
+                                <button class="filter-btn" onclick="filterRecipes('Normal', this)">Maintain</button>
+                                <button class="filter-btn" onclick="filterRecipes('Overweight', this)">Fat Loss (Deficit)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="recipe-cards-container" id="recipe-list-container">
+                            <!-- Appended dynamically via tips.js -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Weight-Tailored Lifestyle Advice & Guidelines -->
+                    <div class="glass-card tips-lifestyle-card">
+                        <div class="view-header">
+                            <h3>Weight-Specific Nutrition Rules</h3>
+                            <p class="view-desc">Scientific tips dynamically calculated based on your exact body weight and metabolic profile.</p>
+                        </div>
+                        
+                        <div class="lifestyle-blocks" id="lifestyle-tips-container">
+                            <!-- Appended dynamically via tips.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Quick Calorie Logging Modal -->
+    <div class="modal-overlay" id="calorie-modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Quick Calorie Log</h3>
+                <button class="btn-close" onclick="hideQuickCalorieModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="quick-cal-amount">Calories Amount (kcal)</label>
+                    <input type="number" id="quick-cal-amount" class="premium-input" placeholder="e.g. 450" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="quick-cal-desc">Meal Description</label>
+                    <input type="text" id="quick-cal-desc" class="premium-input" placeholder="e.g. Avocado Toast">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hideQuickCalorieModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitQuickCalorie()">Log Meal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>NutriBMI Profile Settings</h3>
+                <button class="btn-close" onclick="hideSettingsModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="settings-name">Your Full Name</label>
+                    <input type="text" id="settings-name" class="premium-input" placeholder="Full Name">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="settings-gender">Gender</label>
+                        <select id="settings-gender" class="premium-select">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="settings-age">Age (Years)</label>
+                        <input type="number" id="settings-age" class="premium-input" placeholder="Age">
+                    </div>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="settings-height">Height (cm)</label>
+                        <input type="number" id="settings-height" class="premium-input" placeholder="Height (cm)">
+                    </div>
+                    <div class="input-group">
+                        <label for="settings-weight">Weight (kg)</label>
+                        <input type="number" id="settings-weight" class="premium-input" placeholder="Weight (kg)">
+                    </div>
+                </div>
+                <hr class="modal-divider">
+                
+                <div class="view-header">
+                    <h4>App Preference Settings</h4>
+                    <p class="view-desc" style="margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);">Configure unit systems, active languages, and visual appearance themes.</p>
+                </div>
+
+                <div class="input-row" style="margin-bottom: 20px;">
+                    <div class="input-group">
+                        <label for="settings-units">Unit System</label>
+                        <select id="settings-units" class="premium-select">
+                            <option value="metric">Metric (kg / cm)</option>
+                            <option value="imperial">Imperial (lbs / inches)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="settings-theme">Visual Theme</label>
+                        <select id="settings-theme" class="premium-select" onchange="applyVisualTheme(this.value)">
+                            <option value="dark">Emerald Dark Mode</option>
+                            <option value="light">Green/White Light Mode</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="settings-lang">Language Selection</label>
+                        <select id="settings-lang" class="premium-select">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <hr class="modal-divider">
+                
+                <div class="view-header">
+                    <h4>Daily Health Reminders</h4>
+                    <p class="view-desc" style="margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);">Configure local notifications to remind you to drink water and eat on time.</p>
+                </div>
+
+                <div class="input-group">
+                    <div class="switch-row">
+                        <label for="settings-reminders-enabled" style="font-size: 14px; font-weight: 600; color: var(--text-secondary);">Enable Reminder Notifications</label>
+                        <label class="premium-switch">
+                            <input type="checkbox" id="settings-reminders-enabled" onchange="toggleReminderPermission(this)">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="reminder-options-container" style="display: none;">
+                    <div class="input-row" style="margin-bottom: 12px;">
+                        <div class="input-group">
+                            <label for="settings-water-interval">Water Intake Reminder</label>
+                            <select id="settings-water-interval" class="premium-select">
+                                <option value="30">Every 30 Minutes</option>
+                                <option value="60">Every 1 Hour</option>
+                                <option value="120" selected>Every 2 Hours</option>
+                                <option value="180">Every 3 Hours</option>
+                                <option value="0">Disabled</option>
+                            </select>
+                        </div>
+                        <div class="input-group flex-end">
+                            <button class="btn btn-outline btn-block" type="button" onclick="testNotificationTrigger()" style="padding: 12px; margin-bottom: 0;">
+                                <i data-lucide="bell-ring" style="width: 16px; height: 16px;"></i> Test Trigger
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reminder-times-grid">
+                        <div class="input-group">
+                            <label for="settings-breakfast-time">🍳 Breakfast Time</label>
+                            <input type="time" id="settings-breakfast-time" class="premium-input" value="08:00">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-lunch-time">🍱 Lunch Time</label>
+                            <input type="time" id="settings-lunch-time" class="premium-input" value="13:00">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-dinner-time">🥗 Dinner Time</label>
+                            <input type="time" id="settings-dinner-time" class="premium-input" value="20:00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hideSettingsModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core App Logic modules loading -->
+    <script src="api-config.js"></script>
+    <script src="api.js"></script>
+    <script src="bmi.js"></script>
+    <script src="tracker.js"></script>
+    <script src="exercises.js"></script>
+    <script src="tips.js"></script>
+    <script src="scanner.js"></script>
+    <script src="reminders.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

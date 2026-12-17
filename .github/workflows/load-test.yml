@@ -1,0 +1,33 @@
+name: Backend API Load Test (k6)
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'backend/**' ]
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Start Backend Server
+        run: |
+          cd backend && npm ci || npm install
+          node server.js &
+          sleep 4
+
+      - name: Run k6 Load Test (100 VUs, 1m)
+        env:
+          BACKEND_URL: http://127.0.0.1:8082
+        run: k6 run --summary-export=summary.json backend/scripts/load-test.js
+
+      - name: Parse k6 Summary
+        run: node backend/scripts/parseK6Summary.js summary.json

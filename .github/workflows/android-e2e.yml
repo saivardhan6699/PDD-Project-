@@ -1,0 +1,32 @@
+name: Android Mobile E2E (Appium)
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'mobile/**', 'NutriBMIMobileTests/**' ]
+  workflow_dispatch:
+
+jobs:
+  android-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Test Dependencies
+        run: cd NutriBMIE2E && npm install
+
+      - name: Run Mobile E2E Suite (1,111 Tests)
+        env:
+          NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
+        run: |
+          cd NutriBMIMobileTests
+          node scripts/runLocalMobileSuite.js
+
+      - name: Upload Mobile Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-e2e-reports
+          path: Test_Results/Mobile/

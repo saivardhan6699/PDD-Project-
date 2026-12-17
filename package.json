@@ -1,0 +1,21 @@
+{
+  "name": "nutribmi",
+  "version": "1.0.0",
+  "description": "NutriBMI Full-Stack Health Tracker Application",
+  "scripts": {
+    "start": "start.bat",
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm run dev",
+    "mobile": "cd mobile && npm start"
+  },
+  "keywords": [
+    "pwa",
+    "health-tracker",
+    "bmi-calculator",
+    "mongodb",
+    "express",
+    "vite"
+  ],
+  "author": "NutriBMI",
+  "license": "ISC"
+}

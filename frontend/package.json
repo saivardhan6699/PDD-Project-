@@ -1,0 +1,23 @@
+{
+  "name": "nutribmi-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NutriBMI Progressive Web Application Frontend",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "pwa",
+    "health-tracker",
+    "bmi-calculator",
+    "vite",
+    "nutribmi"
+  ],
+  "author": "NutriBMI",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
