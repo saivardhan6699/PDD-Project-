@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBMI Unit Testing Report (400 Tests)</title>
+<style>
+  :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
+  * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:28px; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .val { font-size:28px; font-weight:800; margin-top:6px; }
+  .ok { color:var(--ok); } .err { color:var(--err); } .cyan { color:var(--cyan); } .muted { color:var(--muted); }
+  .bar-wrap { height:12px; background:#1e293b; border-radius:999px; overflow:hidden; margin-bottom:24px; }
+  .bar-fill { height:100%; background:linear-gradient(90deg, #10b981, #22d3ee); width:100.00%; }
+  h2 { font-size:18px; margin:24px 0 12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#111c33; color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge-ok { background:rgba(16,185,129,.15); color:var(--ok); }
+  .badge-err { background:rgba(239,68,68,.15); color:var(--err); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NutriBMI Unit Testing Report (400 Tests)</h1>
+    <div class="sub">Core Formulas, Validation, Seed Integrity &amp; Config Unit Tests • Generated 2026-12-19T07:30:41.447Z</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">400</div></div>
+      <div class="card"><div class="lbl">Passed</div><div class="val ok">400</div></div>
+      <div class="card"><div class="lbl">Failed</div><div class="val muted">0</div></div>
+      <div class="card"><div class="lbl">Pass Rate</div><div class="val ok">100.00%</div></div>
+      <div class="card"><div class="lbl">Total Duration</div><div class="val">0.12s</div></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill"></div></div>
+    <h2>Category Breakdown</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Duration</th></tr></thead>
+      <tbody>
+            <tr>
+                <td>Unit - BMI Formula &amp; Classification</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>173 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - BMR Harris-Benedict</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>173 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - TDEE Activity Multipliers</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>178 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Hydration &amp; Macros</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>184 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Unit Conversions</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>163 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Workout Calorie Burn</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>194 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Auth Validation</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>178 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Food Portion Scaling</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>168 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - Seed Data Integrity</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>188 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Unit - URL &amp; Config Helpers</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>148 ms</td>
+            </tr>
+        </tbody>
+    </table>
+    <h2>Detailed Test Results (First 250 of 400)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Test Case</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
+      <tbody>
+        <tr>
+            <td>1</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>2</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>3</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>4</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>5</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>6</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>7</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>8</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>9</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>10</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>14</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>20</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>21</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>22</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>23</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>24</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>25</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>26</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>27</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>28</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>29</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>30</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>31</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>32</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>33</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>34</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>35</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>36</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>37</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>38</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>39</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>40</td>
+            <td>Unit - BMI Formula &amp; Classification</td>
+            <td>BMI Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>41</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>42</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>43</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>44</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>45</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>46</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>47</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>48</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>49</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>50</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>51</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>52</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>53</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>54</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>55</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>56</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>57</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>58</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>59</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>60</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>61</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>62</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>63</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>64</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>65</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>66</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>67</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>68</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>69</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>70</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>71</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>72</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>73</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>74</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>75</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>76</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>77</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>78</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>79</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>80</td>
+            <td>Unit - BMR Harris-Benedict</td>
+            <td>BMR Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>81</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>82</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>83</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>84</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>85</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>86</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>87</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>88</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>89</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>90</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>91</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>92</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>93</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>94</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>95</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>96</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>97</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>98</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>99</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>100</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>101</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>102</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>103</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>104</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>105</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>106</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>107</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>108</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>109</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>110</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>111</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>112</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>113</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>114</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>115</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>116</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>117</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>118</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>119</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>120</td>
+            <td>Unit - TDEE Activity Multipliers</td>
+            <td>TDEE Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>121</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>122</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>123</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>124</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>125</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>126</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>127</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>128</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>129</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>130</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>131</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>132</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>133</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>134</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>135</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>136</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>137</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>138</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>139</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>140</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>141</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>142</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>143</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>144</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>145</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>146</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>147</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>148</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>149</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>150</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>151</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>152</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>153</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>154</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>155</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>156</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>157</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>158</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>159</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>160</td>
+            <td>Unit - Hydration &amp; Macros</td>
+            <td>Hydration &amp; Macro Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>161</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>162</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>163</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>164</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>165</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>166</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>167</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>168</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>169</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>170</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>171</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>172</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>173</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>174</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>175</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>176</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>177</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>178</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>179</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>180</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>181</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>182</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>183</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>184</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>185</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>186</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>187</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>188</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>189</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>190</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>191</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>192</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>193</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>194</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>195</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>196</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>197</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>198</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>199</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>200</td>
+            <td>Unit - Unit Conversions</td>
+            <td>Conversion Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>201</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>202</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>203</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>204</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>205</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>206</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>207</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>208</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>209</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>210</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>211</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>212</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>213</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>214</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>215</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>216</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>217</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>218</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>219</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>220</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>221</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>222</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>223</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>224</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>225</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>5 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>226</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>227</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>228</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>229</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>230</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>231</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>232</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>233</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>234</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>235</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>236</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>237</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>238</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>239</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>240</td>
+            <td>Unit - Workout Calorie Burn</td>
+            <td>Workout Burn Unit Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>241</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>242</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>243</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>244</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>2 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>245</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>246</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>7 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>247</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>4 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>248</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>6 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>249</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>1 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>250</td>
+            <td>Unit - Auth Validation</td>
+            <td>Auth Validation Unit Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>3 ms</td>
+            <td class="err"></td>
+        </tr>
+    </tbody>
+    </table>
+  </div>
+</body>
+</html>

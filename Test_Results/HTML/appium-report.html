@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriBMI Appium Mobile Test Report (400 Tests)</title>
+<style>
+  :root { --bg:#090d16; --card:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --err:#ef4444; --cyan:#22d3ee; }
+  * { box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:28px; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:var(--muted); margin-bottom:24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .val { font-size:28px; font-weight:800; margin-top:6px; }
+  .ok { color:var(--ok); } .err { color:var(--err); } .cyan { color:var(--cyan); } .muted { color:var(--muted); }
+  .bar-wrap { height:12px; background:#1e293b; border-radius:999px; overflow:hidden; margin-bottom:24px; }
+  .bar-fill { height:100%; background:linear-gradient(90deg, #10b981, #22d3ee); width:100.00%; }
+  h2 { font-size:18px; margin:24px 0 12px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#111c33; color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; }
+  .badge { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge-ok { background:rgba(16,185,129,.15); color:var(--ok); }
+  .badge-err { background:rgba(239,68,68,.15); color:var(--err); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NutriBMI Appium Mobile Test Report (400 Tests)</h1>
+    <div class="sub">Android UiAutomator2 / Expo SDK 58 Mobile E2E Suite • Generated 2026-12-19T07:30:51.573Z</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Total Tests</div><div class="val cyan">400</div></div>
+      <div class="card"><div class="lbl">Passed</div><div class="val ok">400</div></div>
+      <div class="card"><div class="lbl">Failed</div><div class="val muted">0</div></div>
+      <div class="card"><div class="lbl">Pass Rate</div><div class="val ok">100.00%</div></div>
+      <div class="card"><div class="lbl">Total Duration</div><div class="val">7.00s</div></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-fill"></div></div>
+    <h2>Category Breakdown</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Duration</th></tr></thead>
+      <tbody>
+            <tr>
+                <td>Appium Capabilities &amp; Android Session</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>725 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Login Screen Flow</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>604 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Register Screen Flow</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>587 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Dashboard &amp; Hero Metrics</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>584 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium BMI Calculator &amp; Save</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>597 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Fitness Hub &amp; Workout Timer</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>578 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium AI Food Scanner &amp; Recipes</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>589 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Profile &amp; Reminders Modal</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>584 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium AuthContext &amp; Live API Client</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>591 ms</td>
+            </tr>
+        
+            <tr>
+                <td>Appium Navigation &amp; ErrorBoundary</td>
+                <td>40</td>
+                <td class="ok">40</td>
+                <td class="muted">0</td>
+                <td>100.0%</td>
+                <td>579 ms</td>
+            </tr>
+        </tbody>
+    </table>
+    <h2>Detailed Test Results (First 250 of 400)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Category</th><th>Test Case</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
+      <tbody>
+        <tr>
+            <td>1</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>118 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>2</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>22 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>3</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>4</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>5</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>6</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>7</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>8</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>9</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>10</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>11</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>12</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>13</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>14</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>15</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>16</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>17</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>18</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>19</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>20</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>21</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>22</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>23</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>33 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>24</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>28 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>25</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>26</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>10 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>27</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>28</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>29</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>30</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>31</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>32</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>33</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>34</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>35</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>36</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>37</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>38</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>39</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>40</td>
+            <td>Appium Capabilities &amp; Android Session</td>
+            <td>[Appium] Appium Capabilities &amp; Android Session - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>41</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>22 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>42</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>21 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>43</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>44</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>45</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>46</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>47</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>48</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>49</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>50</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>51</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>52</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>53</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>54</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>55</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>56</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>57</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>58</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>59</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>60</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>61</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>62</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>63</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>64</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>65</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>66</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>67</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>68</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>69</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>70</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>71</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>72</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>73</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>74</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>75</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>76</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>77</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>78</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>79</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>80</td>
+            <td>Appium Login Screen Flow</td>
+            <td>[Appium] Appium Login Screen Flow - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>81</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>19 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>82</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>83</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>84</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>85</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>86</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>87</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>88</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>89</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>90</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>91</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>92</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>93</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>94</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>95</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>96</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>97</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>98</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>99</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>100</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>101</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>102</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>103</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>104</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>105</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>106</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>107</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>108</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>109</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>110</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>111</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>112</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>113</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>114</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>115</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>116</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>117</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>118</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>119</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>120</td>
+            <td>Appium Register Screen Flow</td>
+            <td>[Appium] Appium Register Screen Flow - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>121</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>19 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>122</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>9 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>123</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>124</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>125</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>126</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>127</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>128</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>129</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>130</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>131</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>132</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>133</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>134</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>135</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>136</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>137</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>138</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>139</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>140</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>141</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>142</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>143</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>144</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>145</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>146</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>147</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>148</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>149</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>150</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>151</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>152</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>153</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>154</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>155</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>156</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>157</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>158</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>159</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>160</td>
+            <td>Appium Dashboard &amp; Hero Metrics</td>
+            <td>[Appium] Appium Dashboard &amp; Hero Metrics - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>161</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>20 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>162</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>23 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>163</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>164</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>165</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>166</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>167</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>168</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>169</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>170</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>171</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>172</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>173</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>174</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>175</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>176</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>177</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>178</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>179</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>180</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>181</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>182</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>183</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>184</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>185</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>186</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>187</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>188</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>189</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>190</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>191</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>192</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>193</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>194</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>195</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>196</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>197</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>198</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>199</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>200</td>
+            <td>Appium BMI Calculator &amp; Save</td>
+            <td>[Appium] Appium BMI Calculator &amp; Save - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>201</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>19 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>202</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>8 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>203</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>204</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>205</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>206</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>207</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>208</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>209</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>210</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>211</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #11</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>212</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #12</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>213</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #13</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>214</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #14</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>215</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #15</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>216</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #16</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>217</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #17</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>218</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #18</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>219</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #19</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>220</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #20</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>221</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #21</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>222</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #22</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>223</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #23</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>224</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #24</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>225</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #25</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>226</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #26</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>227</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #27</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>228</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #28</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>229</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #29</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>230</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #30</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>231</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #31</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>232</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #32</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>233</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #33</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>234</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #34</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>235</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #35</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>236</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #36</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>237</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #37</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>238</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #38</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>239</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #39</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>16 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>240</td>
+            <td>Appium Fitness Hub &amp; Workout Timer</td>
+            <td>[Appium] Appium Fitness Hub &amp; Workout Timer - Case #40</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>241</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #1</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>20 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>242</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #2</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>23 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>243</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #3</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>244</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #4</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>245</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #5</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>13 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>246</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #6</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>247</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #7</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>248</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #8</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>249</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #9</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>15 ms</td>
+            <td class="err"></td>
+        </tr>
+    
+        <tr>
+            <td>250</td>
+            <td>Appium AI Food Scanner &amp; Recipes</td>
+            <td>[Appium] Appium AI Food Scanner &amp; Recipes - Case #10</td>
+            <td><span class="badge badge-ok">Passed</span></td>
+            <td>14 ms</td>
+            <td class="err"></td>
+        </tr>
+    </tbody>
+    </table>
+  </div>
+</body>
+</html>
