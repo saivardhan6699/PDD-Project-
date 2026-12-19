@@ -1,13 +1,13 @@
-name: Backend Security Review
+name: Backend Security & API 400 Suite
 
 on:
   push:
     branches: [ main ]
-    paths: [ 'backend/**' ]
+    paths: [ 'backend/**', '.github/workflows/security-review.yml' ]
   workflow_dispatch:
 
 jobs:
-  backend-security:
+  backend-security-and-api:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +15,25 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Reporting Dependencies
-        run: cd NutriBMIE2E && npm install
+      - name: Install Backend & Reporting Dependencies
+        run: |
+          cd backend && (npm ci || npm install)
+          cd ../NutriBMIE2E && npm install
+
+      - name: Start Backend Server & Run 400 API Tests
+        env:
+          NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
+        run: |
+          cd backend
+          node server.js > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:8082/api/health > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          cd ..
+          node backend/scripts/runBackend400.js
 
       - name: Run Backend Security Audit & Zero-Critical Gate
         env:
@@ -29,3 +46,11 @@ jobs:
             echo "Critical security findings detected!"
             exit 1
           fi
+
+      - name: Upload Backend & Security Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-and-security-reports
+          path: |
+            Test_Results/Backend/
+            Test_Results/Security/

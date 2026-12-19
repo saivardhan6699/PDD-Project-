@@ -3,7 +3,7 @@ name: Backend API Load Test (k6)
 on:
   push:
     branches: [ main ]
-    paths: [ 'backend/**' ]
+    paths: [ 'backend/**', '.github/workflows/load-test.yml' ]
   workflow_dispatch:
 
 jobs:
@@ -20,9 +20,16 @@ jobs:
 
       - name: Start Backend Server
         run: |
-          cd backend && npm ci || npm install
-          node server.js &
-          sleep 4
+          cd backend && (npm ci || npm install)
+          node server.js > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:8082/api/health > /dev/null; then
+              echo "Backend is healthy!"
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8082/api/health
 
       - name: Run k6 Load Test (100 VUs, 1m)
         env:
@@ -31,3 +38,9 @@ jobs:
 
       - name: Parse k6 Summary
         run: node backend/scripts/parseK6Summary.js summary.json
+
+      - name: Upload Load Test Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-reports
+          path: Test_Results/Load/

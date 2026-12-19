@@ -1,9 +1,9 @@
-name: Web E2E, Security & GitHub Pages Deploy
+name: Web E2E, Unit, Security & GitHub Pages Deploy
 
 on:
   push:
     branches: [ main ]
-    paths: [ 'frontend/**', 'NutriBMIE2E/**' ]
+    paths: [ 'frontend/**', 'backend/**', 'NutriBMIE2E/**', '.github/workflows/deploy-and-test.yml' ]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 jobs:
-  web-e2e-and-security:
+  web-unit-e2e-security:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,26 +20,35 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Frontend & E2E Dependencies
+      - name: Install Backend, Frontend & E2E Dependencies
         run: |
-          cd frontend && npm ci || npm install
+          cd backend && (npm ci || npm install)
+          cd ../frontend && (npm ci || npm install)
           cd ../NutriBMIE2E && npm install
 
       - name: Build Frontend
         run: cd frontend && npm run build
 
-      - name: Start Background Vite Preview Server
+      - name: Start Backend Server (Serves API + Frontend)
         run: |
-          cd frontend
-          npx vite preview --port 5173 --host 127.0.0.1 &
-          sleep 4
-          curl -sf http://127.0.0.1:5173/login.html > /dev/null
-          echo "TEST_BASE_URL=http://127.0.0.1:5173" >> $GITHUB_ENV
+          cd backend
+          node server.js > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:8082/api/health > /dev/null; then
+              echo "Backend is healthy!"
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8082/api/health
+          echo "TEST_BASE_URL=http://127.0.0.1:8082" >> $GITHUB_ENV
 
-      - name: Run Web E2E (1,100 Assertions)
+      - name: Run Unit Suite (400 Tests) & Web E2E Suite (400 Tests)
+        env:
+          NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
         run: |
-          cd NutriBMIE2E
-          npx mocha tests/mega_web_1100.test.js --reporter utils/excelReporter.js --timeout 30000
+          node NutriBMIE2E/scripts/runUnit400.js
+          cd NutriBMIE2E && npx mocha tests/mega_web_400.test.js --reporter utils/excelReporter.js --timeout 60000
 
       - name: Run Web Security Review & Zero-Critical Gate
         env:
@@ -52,6 +61,12 @@ jobs:
             echo "Critical security findings detected!"
             exit 1
           fi
+
+      - name: Upload Test & Security Reports Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-e2e-and-unit-reports
+          path: Test_Results/
 
       - name: Bundle Reports into Dist for GitHub Pages
         run: |

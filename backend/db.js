@@ -712,6 +712,10 @@ const db = {
     createFood: (food) => createCatalogItem('foods', food),
     deleteFood: (key) => deleteCatalogItem('foods', 'key', key),
 
+    getHealthStatus() {
+        return { ok: true, db: activeDbType || 'initializing' };
+    },
+
     async getAllDatabaseRecords() {
         const [workouts, recipes, tips, quotes, foods] = await Promise.all([
             this.getWorkouts(),

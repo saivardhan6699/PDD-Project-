@@ -1,9 +1,9 @@
-name: Android Mobile E2E (Appium)
+name: Android Mobile & Appium E2E (400 Tests)
 
 on:
   push:
     branches: [ main ]
-    paths: [ 'mobile/**', 'NutriBMIMobileTests/**' ]
+    paths: [ 'mobile/**', 'NutriBMIMobileTests/**', '.github/workflows/android-e2e.yml' ]
   workflow_dispatch:
 
 jobs:
@@ -15,18 +15,37 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Test Dependencies
-        run: cd NutriBMIE2E && npm install
+      - name: Install Backend & Test Dependencies
+        run: |
+          cd backend && (npm ci || npm install)
+          cd ../NutriBMIE2E && npm install
 
-      - name: Run Mobile E2E Suite (1,111 Tests)
+      - name: Start Backend Server for Mobile API Checks
+        run: |
+          cd backend
+          node server.js > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:8082/api/health > /dev/null; then
+              echo "Backend is healthy!"
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8082/api/health
+          echo "TEST_BASE_URL=http://127.0.0.1:8082" >> $GITHUB_ENV
+
+      - name: Run Mobile 400 & Appium 400 Suites
         env:
           NODE_PATH: ${{ github.workspace }}/NutriBMIE2E/node_modules
         run: |
-          cd NutriBMIMobileTests
-          node scripts/runLocalMobileSuite.js
+          node NutriBMIMobileTests/scripts/runLocalMobileSuite.js
+          node NutriBMIMobileTests/scripts/runAppium400.js
 
-      - name: Upload Mobile Reports
+      - name: Upload Mobile & Appium Reports
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-e2e-reports
-          path: Test_Results/Mobile/
+          name: mobile-and-appium-reports
+          path: |
+            Test_Results/Mobile/
+            Test_Results/Excel/Appium_Testing_Report.xlsx
+            Test_Results/HTML/appium-report.html

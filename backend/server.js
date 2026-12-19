@@ -152,13 +152,9 @@ function formatProfileResponse(user, profile, daily) {
 }
 
 // --- Health Check Endpoint ---
-app.get('/api/health', async (req, res) => {
-    try {
-        const records = await db.getAllDatabaseRecords();
-        res.json({ ok: true, db: records.activeDbType || 'connected' });
-    } catch (err) {
-        res.status(500).json({ ok: false, error: err.message });
-    }
+app.get('/api/health', (req, res) => {
+    const status = db.getHealthStatus();
+    res.json(status);
 });
 
 // --- Auth routes ---
